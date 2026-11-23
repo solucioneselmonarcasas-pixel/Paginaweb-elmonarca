@@ -211,7 +211,7 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .funcion span { font-size: .92rem; line-height: 1.45; }
 .herramienta__nota { font-size: .82rem; color: #A9BFC4; margin: 1rem 0 0; }
 
-/* ---------- Programa piloto ---------- */
+/* ---------- Franja de invitación (antes «Programa piloto»; conserva la clase .piloto) ---------- */
 .piloto { color: #D5E5E8; overflow: hidden; }
 .piloto__interior { max-width: var(--ancho); margin: 0 auto; padding: 2.5rem 1.5rem 0;
   display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
