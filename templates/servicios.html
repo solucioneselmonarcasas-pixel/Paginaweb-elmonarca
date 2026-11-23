@@ -6,7 +6,7 @@
   <div class="encabezado__interior">
     <h1>Planes de servicio</h1>
     <p>Cada plan incluye todo lo del anterior. Empieza por lo que exige la norma y crece cuando tu negocio lo necesite.</p>
-    <p class="encabezado__nota">En todos los planes, la herramienta digital va incluida mientras dura el contrato.</p>
+    <p class="encabezado__nota">El plan de saneamiento básico tiene dos etapas: implementación en los dos primeros meses, con tres visitas, y seguimiento virtual desde el tercer mes. La herramienta digital va incluida mientras dura el contrato.</p>
   </div>
 </section>
 
@@ -19,10 +19,10 @@
            sizes="(max-width: 760px) 90vw, 330px" width="480" height="720"
            {% if not loop.first %}loading="lazy"{% endif %} decoding="async" alt="Ilustración del {{ plan.titulo | lower }}">
       <div class="plan__texto">
-        <p class="plan__nivel">Plan {{ loop.index }} de 3</p>
+        <p class="plan__nivel">Plan {{ loop.index }} de 3{% if not plan.disponible %} · Próximamente{% endif %}</p>
         <h2>{{ plan.titulo }}</h2>
         <p>{{ plan.resumen }}</p>
-        <a class="boton {{ '' if loop.first else 'boton--secundario' }}" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar este plan</a>
+        <a class="boton {{ '' if loop.first else 'boton--secundario' }}" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">{{ 'Solicitar este plan' if plan.disponible else 'Quiero que me avisen' }}</a>
       </div>
     </article>
     {% endfor %}

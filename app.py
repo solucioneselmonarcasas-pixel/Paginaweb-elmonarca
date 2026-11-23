@@ -90,14 +90,18 @@ FUNCIONES = [
     {"titulo": "Estado de mi plan", "texto": "Indicadores en verde, amarillo o rojo para saber qué te falta antes de la visita.", "imagen": "avance"},
 ]
 
-# Planes: cada uno incluye todo lo del anterior. "incluye" marca en qué planes aparece cada componente.
+# Planes: cada uno incluye todo lo del anterior. "disponible": False muestra «Próximamente» (23 nov 2026: solo se
+# contrata el plan de saneamiento básico; calidad y ambiental se abren cuando estén en la herramienta).
 PLANES = [
     {"clave": "saneamiento", "titulo": "Plan de saneamiento básico", "imagen": "saneamiento",
-     "resumen": "Lo que exige la norma para obtener y mantener el concepto sanitario favorable."},
+     "resumen": "Lo que exige la norma para obtener y mantener el concepto sanitario favorable. Lo implementamos en dos meses, con tres visitas a tu establecimiento, y desde el tercer mes te acompañamos de forma virtual con la herramienta.",
+     "disponible": True},
     {"clave": "calidad", "titulo": "Saneamiento + gestión de calidad", "imagen": "calidad",
-     "resumen": "Suma estándares para tus productos y la medición de lo que piensan tus clientes."},
+     "resumen": "Suma estándares para tus productos y la medición de lo que piensan tus clientes.",
+     "disponible": False},
     {"clave": "ambiental", "titulo": "Programa de saneamiento básico + Calidad + gestión ambiental", "imagen": "ambiental",
-     "resumen": "Suma buenas prácticas ambientales y control de consumos de agua y energía."},
+     "resumen": "Suma buenas prácticas ambientales y control de consumos de agua y energía.",
+     "disponible": False},
 ]
 COMPONENTES = [
     ("Programa de limpieza y desinfección", 1),
