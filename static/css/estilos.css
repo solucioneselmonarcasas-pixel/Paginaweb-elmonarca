@@ -418,7 +418,15 @@ p { margin: 0 0 1em; max-width: 64ch; }
 @media (prefers-reduced-motion: reduce) { .pregunta summary::after { transition: none; } }
 
 .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.5rem; }
-.extra { border: 1px solid var(--linea); border-left: 5px solid var(--naranja); border-radius: var(--radio); padding: 1.5rem 1.6rem; }
+.extra { border: 1px solid var(--linea); border-left: 5px solid var(--naranja); border-radius: var(--radio); padding: 1.5rem 1.6rem;
+         display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 1.5rem; align-items: stretch; }
+.extra__figura { margin: 0; border-radius: var(--radio); overflow: hidden; background: var(--tenue); }
+.extra__figura img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+/* Avatar recortado (sin fondo): de pie sobre un fondo petróleo claro con el aro naranja de la marca */
+.extra__figura--recorte { display: flex; align-items: flex-end; justify-content: center; padding-top: 1rem;
+  background: radial-gradient(circle at 50% 42%, var(--blanco) 0 52px, transparent 53px), radial-gradient(circle at 50% 42%, var(--naranja) 0 56px, transparent 57px), var(--tenue); }
+.extra__figura--recorte img { width: auto; height: 100%; max-height: 330px; object-fit: contain; }
 .extra h3 { font-size: 1.3rem; margin-bottom: .5rem; }
 .extra p:not(.plan__nivel) { color: var(--gris); font-size: .97rem; }
-@media (max-width: 760px) { .extras { grid-template-columns: 1fr; } }
+@media (max-width: 1060px) { .extras { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .extra { grid-template-columns: 1fr; } .extra__figura { max-height: 300px; } .extra__figura--recorte img { max-height: 280px; } }

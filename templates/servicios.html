@@ -34,16 +34,30 @@
     <h2 id="extras-titulo">Otros servicios</h2>
     <div class="extras">
       <article class="extra">
+        <div class="extra__texto">
         <p class="plan__nivel">Si ya tienes tu plan</p>
         <h3>Solo herramienta</h3>
         <p>Configuramos la herramienta de forma virtual con tus manuales y te explicamos cómo llevar cada programa. Tu equipo registra desde el celular y descarga los PDF para la visita. Mes a mes, sin permanencia. Las visitas en sitio y el curso de manipulación de alimentos se contratan aparte.</p>
         <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar solo herramienta</a>
+        </div>
+        <figure class="extra__figura extra__figura--recorte">
+          <img src="{{ url_for('static', filename='img/avatar-tableta-400.webp') }}?v={{ v }}"
+               srcset="{{ url_for('static', filename='img/avatar-tableta-400.webp') }}?v={{ v }} 1x, {{ url_for('static', filename='img/avatar-tableta-800.webp') }}?v={{ v }} 2x"
+               width="141" height="400" loading="lazy" decoding="async" alt="El Monarca, personaje 3D, registrando en la herramienta desde una tableta">
+        </figure>
       </article>
       <article class="extra">
+        <div class="extra__texto">
         <p class="plan__nivel">Para tu equipo</p>
         <h3>Curso de manipulación de alimentos</h3>
         <p>Virtual o presencial en tu local, con evaluación y certificado para cada participante. Hace parte del plan de capacitación que exige el artículo 12 de la Resolución 2674 de 2013. Va incluido en el plan de saneamiento básico; con el plan de solo herramienta se contrata aparte.</p>
         <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar el curso</a>
+        </div>
+        <figure class="extra__figura">
+          <img src="{{ url_for('static', filename='img/avatar-aula-300.webp') }}?v={{ v }}"
+               srcset="{{ url_for('static', filename='img/avatar-aula-300.webp') }}?v={{ v }} 300w, {{ url_for('static', filename='img/avatar-aula-600.webp') }}?v={{ v }} 600w"
+               sizes="200px" width="300" height="401" loading="lazy" decoding="async" alt="El Monarca, personaje 3D, dictando la capacitación en buenas prácticas de manipulación de alimentos en un salón">
+        </figure>
       </article>
     </div>
   </div>
