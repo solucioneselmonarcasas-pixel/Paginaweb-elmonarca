@@ -21,7 +21,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 # Los archivos estáticos (CSS, imágenes) se guardan en caché del navegador 7 días.
 # Si cambias una imagen o el CSS, sube el número de VERSION_ESTATICOS para forzar la recarga.
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
-VERSION_ESTATICOS = "10"
+VERSION_ESTATICOS = "11"
 
 # ==========================================
 # DATOS DE LA EMPRESA (se repiten en toda la web)
@@ -29,6 +29,9 @@ VERSION_ESTATICOS = "10"
 EMPRESA_INFO = {
     "nombre": "El Monarca Soluciones Empresariales",
     "ciudad": "Bogotá, Colombia",
+    # Zona donde se hacen visitas en sitio (26 nov 2026: la web sí menciona la ubicación; las piezas de promoción no)
+    "zona": "Bogotá y la Sabana",
+    "zona_detalle": "Bogotá y la Sabana (Chía, Cota, Mosquera y Funza)",
     # Formulario de solicitud (Google Forms)
     "formulario": "https://forms.gle/pNUa2vyz7UVZYxSu7",
     # Cuando la herramienta digital esté publicada, pon aquí su dirección y aparecerá
@@ -90,11 +93,43 @@ FUNCIONES = [
     {"titulo": "Estado de mi plan", "texto": "Indicadores en verde, amarillo o rojo para saber qué te falta antes de la visita.", "imagen": "avance"},
 ]
 
+# Por qué El Monarca (sección de Inicio). Lo que nos diferencia de quien solo entrega el documento.
+VENTAJAS = [
+    {"titulo": "Visitas incluidas, sin cobros sorpresa",
+     "texto": "Una visita al mes en los tres primeros meses y la visita de cierre en el sexto mes van incluidas en el plan."},
+    {"titulo": "No te dejamos solo con un documento",
+     "texto": "Un plan guardado en una carpeta no pasa la visita. Lo ponemos en marcha contigo y revisamos tus registros hasta que tu equipo lo lleve solo."},
+    {"titulo": "Tus registros en el celular",
+     "texto": "Cada registro queda con fecha, hora y responsable, y sale en PDF listo para mostrarle al inspector."},
+    {"titulo": "Capacitación con certificado",
+     "texto": "El curso de manipulación de alimentos para tu equipo, virtual o presencial en tu local, va incluido en el plan."},
+    {"titulo": "Solo establecimientos de alimentos",
+     "texto": "Trabajamos con restaurantes, panaderías, gastrobares, asaderos, salones de onces y minimercados."},
+]
+
+# Preguntas frecuentes (Inicio). Ojo: el precio no se publica; se presenta en la reunión.
+PREGUNTAS = [
+    {"pregunta": "¿Qué es el plan de saneamiento básico?",
+     "respuesta": "Es el conjunto de programas que la Resolución 2674 de 2013 exige a todo establecimiento de alimentos: limpieza y desinfección, control de plagas, manejo de residuos y abastecimiento de agua potable. Cada programa debe estar escrito, implementado y con registros que prueben que se cumple; eso es lo que revisa la autoridad sanitaria en la visita."},
+    {"pregunta": "¿En qué se diferencia de comprar solo el documento?",
+     "respuesta": "Un documento entregado por correo no te deja cumpliendo: lo que pide el inspector son los registros del día a día. Nosotros escribimos el plan con la información de tu negocio, te visitamos para ponerlo en marcha, capacitamos a tu equipo y te dejamos los registros en la herramienta digital."},
+    {"pregunta": "¿En qué zonas hacen visitas?",
+     "respuesta": "Visitamos establecimientos en Bogotá y la Sabana (Chía, Cota, Mosquera y Funza). El plan de solo herramienta lo configuramos de forma virtual, así que sirve en cualquier ciudad."},
+    {"pregunta": "Ya tengo mi plan de saneamiento. ¿Me sirven?",
+     "respuesta": "Sí. Con el plan de solo herramienta configuramos la herramienta de forma virtual con tus manuales y tu equipo empieza a llevar los registros desde el celular. Es mes a mes, sin permanencia. Las visitas en sitio y el curso de manipulación de alimentos se contratan aparte."},
+    {"pregunta": "¿El curso de manipulación de alimentos tiene certificado?",
+     "respuesta": "Sí. Se dicta de forma virtual o presencial en tu local, incluye evaluación y cada participante recibe su certificado. Hace parte del plan de capacitación que exige el artículo 12 de la Resolución 2674 de 2013."},
+    {"pregunta": "¿Cuánto cuesta?",
+     "respuesta": "Depende del plan que elijas. En una reunión te presentamos el valor y las condiciones. El diagnóstico del establecimiento se hace al iniciar el contrato."},
+    {"pregunta": "¿Cómo puedo pagar?",
+     "respuesta": "Por transferencia o con Bre-B, desde la app de tu banco o billetera, con nuestra llave o el código QR que te enviamos al firmar el contrato."},
+]
+
 # Planes: cada uno incluye todo lo del anterior. "disponible": False muestra «Próximamente» (23 nov 2026: solo se
 # contrata el plan de saneamiento básico; calidad y ambiental se abren cuando estén en la herramienta).
 PLANES = [
     {"clave": "saneamiento", "titulo": "Plan de saneamiento básico", "imagen": "saneamiento",
-     "resumen": "Lo que exige la norma para obtener y mantener el concepto sanitario favorable. Lo implementamos en dos meses, con tres visitas a tu establecimiento, y desde el tercer mes te acompañamos de forma virtual con la herramienta.",
+     "resumen": "Lo que exige la norma para obtener y mantener el concepto sanitario favorable. Lo implementamos con una visita al mes durante los tres primeros meses e incluye el curso de manipulación de alimentos con certificado para tu equipo. Después te acompañamos de forma virtual con la herramienta y cerramos con una visita en el sexto mes.",
      "disponible": True},
     {"clave": "calidad", "titulo": "Saneamiento + gestión de calidad", "imagen": "calidad",
      "resumen": "Suma estándares para tus productos y la medición de lo que piensan tus clientes.",
@@ -108,6 +143,7 @@ COMPONENTES = [
     ("Programa de control de plagas", 1),
     ("Programa de gestión de residuos", 1),
     ("Programa de abastecimiento de agua potable", 1),
+    ("Curso de manipulación de alimentos con certificado", 1),
     ("Fichas técnicas y estandarización de productos", 2),
     ("Encuesta e informe de satisfacción del cliente", 2),
     ("Indicadores de gestión y tablero de seguimiento", 2),
@@ -201,7 +237,7 @@ def datos_globales():
 # ==========================================
 @app.route("/")
 def inicio():
-    return render_template("inicio.html", programas=PROGRAMAS, funciones=FUNCIONES,
+    return render_template("inicio.html", programas=PROGRAMAS, funciones=FUNCIONES, ventajas=VENTAJAS, preguntas=PREGUNTAS,
                            video_id=id_youtube(VIDEO_HERRAMIENTA_YOUTUBE), pagina="inicio")
 
 

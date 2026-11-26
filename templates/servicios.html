@@ -6,7 +6,7 @@
   <div class="encabezado__interior">
     <h1>Planes de servicio</h1>
     <p>Cada plan incluye todo lo del anterior. Empieza por lo que exige la norma y crece cuando tu negocio lo necesite.</p>
-    <p class="encabezado__nota">El plan de saneamiento básico tiene dos etapas: implementación en los dos primeros meses, con tres visitas, y seguimiento virtual desde el tercer mes. La herramienta digital va incluida mientras dura el contrato.</p>
+    <p class="encabezado__nota">El plan de saneamiento básico tiene dos etapas: implementación, con una visita al mes durante los tres primeros meses, y seguimiento virtual con visita de cierre en el sexto mes. Incluye la herramienta digital mientras dura el contrato y el curso de manipulación de alimentos con certificado. Visitas en {{ empresa.zona_detalle }}.</p>
   </div>
 </section>
 
@@ -26,6 +26,26 @@
       </div>
     </article>
     {% endfor %}
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="extras-titulo">
+  <div class="bloque__interior">
+    <h2 id="extras-titulo">Otros servicios</h2>
+    <div class="extras">
+      <article class="extra">
+        <p class="plan__nivel">Si ya tienes tu plan</p>
+        <h3>Solo herramienta</h3>
+        <p>Configuramos la herramienta de forma virtual con tus manuales y te explicamos cómo llevar cada programa. Tu equipo registra desde el celular y descarga los PDF para la visita. Mes a mes, sin permanencia. Las visitas en sitio y el curso de manipulación de alimentos se contratan aparte.</p>
+        <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar solo herramienta</a>
+      </article>
+      <article class="extra">
+        <p class="plan__nivel">Para tu equipo</p>
+        <h3>Curso de manipulación de alimentos</h3>
+        <p>Virtual o presencial en tu local, con evaluación y certificado para cada participante. Hace parte del plan de capacitación que exige el artículo 12 de la Resolución 2674 de 2013. Va incluido en el plan de saneamiento básico; con el plan de solo herramienta se contrata aparte.</p>
+        <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar el curso</a>
+      </article>
+    </div>
   </div>
 </section>
 
