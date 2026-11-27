@@ -6,7 +6,7 @@
   <div class="encabezado__interior">
     <h1>Planes de servicio</h1>
     <p>Cada plan incluye todo lo del anterior. Empieza por lo que exige la norma y crece cuando tu negocio lo necesite.</p>
-    <p class="encabezado__nota">El plan de saneamiento básico tiene dos etapas: implementación, con una visita al mes durante los tres primeros meses, y seguimiento virtual con visita de cierre en el sexto mes. Incluye la herramienta digital mientras dura el contrato y el curso de manipulación de alimentos con certificado. Visitas en {{ empresa.zona_detalle }}.</p>
+    <p class="encabezado__nota">El plan de saneamiento básico se paga una sola vez e incluye una visita a tu establecimiento: entregamos la herramienta, capacitamos a tu equipo y dictamos la primera sesión del curso de manipulación de alimentos. Después pagas mes a mes la herramienta y, si lo quieres, el curso, sin permanencia. Visitas en {{ empresa.zona_detalle }}.</p>
   </div>
 </section>
 
@@ -31,26 +31,26 @@
 
 <section class="bloque" aria-labelledby="extras-titulo">
   <div class="bloque__interior">
-    <h2 id="extras-titulo">Otros servicios</h2>
+    <h2 id="extras-titulo">Mes a mes, <span class="resalte">sin permanencia</span></h2>
     <div class="extras">
       <article class="extra">
         <div class="extra__texto">
-        <p class="plan__nivel">Si ya tienes tu plan</p>
-        <h3>Solo herramienta</h3>
-        <p>Configuramos la herramienta de forma virtual con tus manuales y te explicamos cómo llevar cada programa. Tu equipo registra desde el celular y descarga los PDF para la visita. Mes a mes, sin permanencia. Las visitas en sitio y el curso de manipulación de alimentos se contratan aparte.</p>
-        <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar solo herramienta</a>
+        <p class="plan__nivel">Después de la implementación</p>
+        <h3>Herramienta digital</h3>
+        <p>Tu equipo lleva el plan desde el celular: registros con fecha, hora y responsable, y PDF listos para la visita sanitaria. Incluye hasta cinco usuarios por establecimiento y soporte virtual por fallas; si tu equipo es más grande, agregas usuarios de cinco en cinco.</p>
+        <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Agenda una reunión</a>
         </div>
         <figure class="extra__figura extra__figura--recorte">
           <img src="{{ url_for('static', filename='img/avatar-tableta-400.webp') }}?v={{ v }}"
                srcset="{{ url_for('static', filename='img/avatar-tableta-400.webp') }}?v={{ v }} 1x, {{ url_for('static', filename='img/avatar-tableta-800.webp') }}?v={{ v }} 2x"
-               width="141" height="400" loading="lazy" decoding="async" alt="El Monarca, personaje 3D, registrando en la herramienta desde una tableta">
+               width="141" height="400" loading="lazy" decoding="async" alt="El Monarca, personaje 3D, usando la herramienta en una tableta">
         </figure>
       </article>
       <article class="extra">
         <div class="extra__texto">
-        <p class="plan__nivel">Para tu equipo</p>
+        <p class="plan__nivel">Opcional, para tu equipo</p>
         <h3>Curso de manipulación de alimentos</h3>
-        <p>Virtual o presencial en tu local, con evaluación y certificado para cada participante. Hace parte del plan de capacitación que exige el artículo 12 de la Resolución 2674 de 2013. Va incluido en el plan de saneamiento básico; con el plan de solo herramienta se contrata aparte.</p>
+        <p>Una sesión virtual en vivo de una hora al mes, con evaluación y certificado virtual con las horas de cada persona, para sumar las 10 horas anuales que exige el artículo 12 de la Resolución 2674 de 2013. Hasta cinco personas; si son más, agregas de cinco en cinco. La primera sesión es presencial y va incluida en el plan de saneamiento.</p>
         <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Solicitar el curso</a>
         </div>
         <figure class="extra__figura">

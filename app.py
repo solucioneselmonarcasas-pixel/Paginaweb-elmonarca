@@ -21,7 +21,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 # Los archivos estáticos (CSS, imágenes) se guardan en caché del navegador 7 días.
 # Si cambias una imagen o el CSS, sube el número de VERSION_ESTATICOS para forzar la recarga.
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
-VERSION_ESTATICOS = "12"
+VERSION_ESTATICOS = "13"
 
 # ==========================================
 # DATOS DE LA EMPRESA (se repiten en toda la web)
@@ -95,32 +95,35 @@ FUNCIONES = [
 
 # Por qué El Monarca (sección de Inicio). Lo que nos diferencia de quien solo entrega el documento.
 VENTAJAS = [
-    {"titulo": "Visitas incluidas, sin cobros sorpresa",
-     "texto": "Una visita al mes en los tres primeros meses y la visita de cierre en el sexto mes van incluidas en el plan."},
+    {"titulo": "Acompañamiento en tu local",
+     "texto": "Vamos a tu establecimiento a dejar el plan andando: entregamos la herramienta, capacitamos a tu equipo y dictamos la primera sesión del curso de manipulación."},
     {"titulo": "No te dejamos solo con un documento",
-     "texto": "Un plan guardado en una carpeta no pasa la visita. Lo ponemos en marcha contigo y revisamos tus registros hasta que tu equipo lo lleve solo."},
+     "texto": "Un plan guardado en una carpeta no pasa la visita. Tu equipo lo lleva en la herramienta, con los registros de cada día."},
     {"titulo": "Tus registros en el celular",
      "texto": "Cada registro queda con fecha, hora y responsable, y sale en PDF listo para mostrarle al inspector."},
-    {"titulo": "Capacitación con certificado",
-     "texto": "El curso de manipulación de alimentos para tu equipo, virtual o presencial en tu local, va incluido en el plan."},
-    {"titulo": "Solo establecimientos de alimentos",
-     "texto": "Trabajamos con restaurantes, panaderías, gastrobares, asaderos, salones de onces y minimercados."},
+    {"titulo": "Capacitación cada mes, con certificado",
+     "texto": "Si lo tomas, el curso de manipulación de alimentos tiene una sesión virtual al mes y certificado con las horas de cada persona."},
+    {"titulo": "Mes a mes, sin permanencia",
+     "texto": "La herramienta y el curso se pagan cada mes y puedes terminar cuando quieras. Te quedas porque te sirve."},
 ]
 
 # Preguntas frecuentes (Inicio). Ojo: el precio no se publica; se presenta en la reunión.
+# 27 nov 2026: modelo nuevo (pago único del plan con una visita + herramienta mensual + curso mensual opcional); se retira solo herramienta.
 PREGUNTAS = [
     {"pregunta": "¿Qué es el plan de saneamiento básico?",
      "respuesta": "Es el conjunto de programas que la Resolución 2674 de 2013 exige a todo establecimiento de alimentos: limpieza y desinfección, control de plagas, manejo de residuos y abastecimiento de agua potable. Cada programa debe estar escrito, implementado y con registros que prueben que se cumple; eso es lo que revisa la autoridad sanitaria en la visita."},
     {"pregunta": "¿En qué se diferencia de comprar solo el documento?",
-     "respuesta": "Un documento entregado por correo no te deja cumpliendo: lo que pide el inspector son los registros del día a día. Nosotros escribimos el plan con la información de tu negocio, te visitamos para ponerlo en marcha, capacitamos a tu equipo y te dejamos los registros en la herramienta digital."},
+     "respuesta": "Un documento entregado por correo no te deja cumpliendo: lo que pide el inspector son los registros del día a día. Nosotros escribimos el plan con la información de tu negocio en la herramienta, vamos a tu establecimiento a entregarlo y capacitar a tu equipo, y los registros quedan en el celular."},
+    {"pregunta": "¿Qué incluye y cómo se paga?",
+     "respuesta": "El plan de saneamiento básico se paga una sola vez e incluye una visita a tu establecimiento. Después pagas cada mes la herramienta, para hasta cinco usuarios, y, si lo quieres, el curso de manipulación de alimentos. No hay permanencia: puedes terminar avisando con 30 días."},
+    {"pregunta": "¿Y si necesito otra visita?",
+     "respuesta": "La visita incluida es para dejar el plan funcionando. Si necesitas que volvamos a tu establecimiento, la visita adicional se paga aparte. Para cualquier falla de la herramienta tienes soporte virtual por WhatsApp y correo."},
     {"pregunta": "¿En qué zonas hacen visitas?",
-     "respuesta": "Visitamos establecimientos en Bogotá y la Sabana (Chía, Cota, Mosquera y Funza). El plan de solo herramienta lo configuramos de forma virtual, así que sirve en cualquier ciudad."},
-    {"pregunta": "Ya tengo mi plan de saneamiento. ¿Me sirven?",
-     "respuesta": "Sí. Con el plan de solo herramienta configuramos la herramienta de forma virtual con tus manuales y tu equipo empieza a llevar los registros desde el celular. Es mes a mes, sin permanencia. Las visitas en sitio y el curso de manipulación de alimentos se contratan aparte."},
-    {"pregunta": "¿El curso de manipulación de alimentos tiene certificado?",
-     "respuesta": "Sí. Se dicta de forma virtual o presencial en tu local, incluye evaluación y cada participante recibe su certificado. Hace parte del plan de capacitación que exige el artículo 12 de la Resolución 2674 de 2013."},
+     "respuesta": "Visitamos establecimientos en Bogotá y la Sabana (Chía, Cota, Mosquera y Funza)."},
+    {"pregunta": "¿Cómo funciona el curso de manipulación de alimentos?",
+     "respuesta": "La primera sesión es presencial, durante la visita del plan. Después, si tomas el curso, hay una sesión virtual en vivo de una hora cada mes. Cada persona presenta evaluación y recibe un certificado virtual con las horas que asistió, para sumar las 10 horas anuales que pide el artículo 12 de la Resolución 2674 de 2013."},
     {"pregunta": "¿Cuánto cuesta?",
-     "respuesta": "Depende del plan que elijas. En una reunión te presentamos el valor y las condiciones. El diagnóstico del establecimiento se hace al iniciar el contrato."},
+     "respuesta": "Depende de cuántos usuarios y cuántas personas en el curso necesites. En una reunión te presentamos el valor y las condiciones. El diagnóstico del establecimiento se hace al iniciar el contrato."},
     {"pregunta": "¿Cómo puedo pagar?",
      "respuesta": "Por transferencia o con Bre-B, desde la app de tu banco o billetera, con nuestra llave o el código QR que te enviamos al firmar el contrato."},
 ]
@@ -129,7 +132,7 @@ PREGUNTAS = [
 # contrata el plan de saneamiento básico; calidad y ambiental se abren cuando estén en la herramienta).
 PLANES = [
     {"clave": "saneamiento", "titulo": "Plan de saneamiento básico", "imagen": "saneamiento",
-     "resumen": "Lo que exige la norma para obtener y mantener el concepto sanitario favorable. Lo implementamos con una visita al mes durante los tres primeros meses e incluye el curso de manipulación de alimentos con certificado para tu equipo. Después te acompañamos de forma virtual con la herramienta y cerramos con una visita en el sexto mes.",
+     "resumen": "Lo que exige la norma para obtener y mantener el concepto sanitario favorable. Lo escribimos contigo en la herramienta y vamos a tu establecimiento a dejarlo funcionando: entregamos la herramienta, capacitamos a tu equipo y dictamos la primera sesión del curso de manipulación. Después, tu equipo sigue con la herramienta mes a mes.",
      "disponible": True},
     {"clave": "calidad", "titulo": "Saneamiento + gestión de calidad", "imagen": "calidad",
      "resumen": "Suma estándares para tus productos y la medición de lo que piensan tus clientes.",
@@ -143,7 +146,7 @@ COMPONENTES = [
     ("Programa de control de plagas", 1),
     ("Programa de gestión de residuos", 1),
     ("Programa de abastecimiento de agua potable", 1),
-    ("Curso de manipulación de alimentos con certificado", 1),
+    ("Curso de manipulación de alimentos (opcional, mes a mes)", 1),
     ("Fichas técnicas y estandarización de productos", 2),
     ("Encuesta e informe de satisfacción del cliente", 2),
     ("Indicadores de gestión y tablero de seguimiento", 2),
