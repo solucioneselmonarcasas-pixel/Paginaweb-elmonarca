@@ -21,7 +21,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 # Los archivos estáticos (CSS, imágenes) se guardan en caché del navegador 7 días.
 # Si cambias una imagen o el CSS, sube el número de VERSION_ESTATICOS para forzar la recarga.
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
-VERSION_ESTATICOS = "13"
+VERSION_ESTATICOS = "15"
 
 # ==========================================
 # DATOS DE LA EMPRESA (se repiten en toda la web)
@@ -91,6 +91,31 @@ FUNCIONES = [
     {"titulo": "Dilución exacta", "texto": "Escribes los litros de agua y te dice cuánto producto usar, según tu manual.", "imagen": "dilucion"},
     {"titulo": "Trampas por grupo", "texto": "Plano de control de plagas y revisión de trampas con capturas por tipo.", "imagen": "plagas-insp"},
     {"titulo": "Estado de mi plan", "texto": "Indicadores en verde, amarillo o rojo para saber qué te falta antes de la visita.", "imagen": "avance"},
+]
+
+# Controles que se llevan en la herramienta (1 dic 2026: nuevo estilo con íconos, Inicio y Servicios).
+# icono = nombre del ícono en templates/_controles.html. «detalle» se despliega al tocar el ícono.
+CONTROLES = [
+    {"nombre": "Temperatura", "icono": "temperatura", "detalle": "Control de temperaturas de tus equipos, con fecha, hora y responsable."},
+    {"nombre": "BPM", "icono": "bpm", "detalle": "Inspección de buenas prácticas de manufactura desde el celular."},
+    {"nombre": "Limpieza", "icono": "limpieza", "detalle": "Un toque por cada limpieza y la dilución exacta según tu manual."},
+    {"nombre": "Plagas", "icono": "plagas", "detalle": "Plano de control y revisión de trampas con capturas por tipo."},
+    {"nombre": "Residuos", "icono": "residuos", "detalle": "Separación en la fuente, ruta interna y gestores autorizados."},
+    {"nombre": "Agua", "icono": "agua", "detalle": "Registro de pH y cloro, y limpieza del tanque."},
+]
+
+# El Monarca Times (sección de Inicio con formato de periódico). La primera es la noticia principal.
+# Solo hechos del servicio: no inventar cifras, testimonios ni noticias externas.
+TIMES_EDICION = "Edición de diciembre de 2026"
+NOTICIAS = [
+    {"titulo": "Las planillas de papel se quedan sin trabajo en la cocina",
+     "texto": "Temperaturas, inspección de BPM, limpieza y desinfección: ahora se registran desde el celular, con fecha, hora y responsable, y salen en PDF para la visita sanitaria."},
+    {"titulo": "Curso de manipulación: sesiones virtuales todos los jueves",
+     "texto": "Dos horarios el mismo día y certificado con las horas de cada persona."},
+    {"titulo": "Mes a mes, sin permanencia",
+     "texto": "La herramienta y el curso se pagan cada mes y puedes terminar cuando quieras."},
+    {"titulo": "Paga con Bre-B",
+     "texto": "Desde la app de tu banco o billetera, con nuestra llave o código QR."},
 ]
 
 # Por qué El Monarca (sección de Inicio). Lo que nos diferencia de quien solo entrega el documento.
@@ -238,15 +263,38 @@ def datos_globales():
 # ==========================================
 # PÁGINAS
 # ==========================================
+def pagina_inicio(origen=""):
+    return render_template("inicio.html", ventajas=VENTAJAS, controles=CONTROLES, origen=origen, pagina="inicio")
+
+
 @app.route("/")
 def inicio():
-    return render_template("inicio.html", programas=PROGRAMAS, funciones=FUNCIONES, ventajas=VENTAJAS, preguntas=PREGUNTAS,
-                           video_id=id_youtube(VIDEO_HERRAMIENTA_YOUTUBE), pagina="inicio")
+    return pagina_inicio()
+
+
+@app.route("/brochure")
+def brochure():
+    """Destino del QR del brochure impreso (1 dic 2026). Muestra el Inicio con un saludo; las visitas a /brochure
+    quedan en el registro del servidor (Caddy) y así se cuenta cuántas personas llegan desde el brochure."""
+    return pagina_inicio(origen="brochure")
 
 
 @app.route("/servicios")
 def servicios():
-    return render_template("servicios.html", planes=PLANES, componentes=COMPONENTES, pagina="servicios")
+    return render_template("servicios.html", planes=PLANES, componentes=COMPONENTES, preguntas=PREGUNTAS, pagina="servicios")
+
+
+@app.route("/herramienta")
+def herramienta():
+    """La herramienta digital (1 dic 2026: pestaña nueva para que el Inicio sea corto)."""
+    return render_template("herramienta.html", programas=PROGRAMAS, funciones=FUNCIONES, controles=CONTROLES,
+                           video_id=id_youtube(VIDEO_HERRAMIENTA_YOUTUBE), pagina="herramienta")
+
+
+@app.route("/novedades")
+def novedades():
+    """El Monarca Times (1 dic 2026). Las noticias se editan en NOTICIAS."""
+    return render_template("novedades.html", noticias=NOTICIAS, times_edicion=TIMES_EDICION, pagina="novedades")
 
 
 @app.route("/conocenos")

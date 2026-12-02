@@ -1,71 +1,66 @@
 {% extends "base.html" %}
 {% block content %}
 
-<section class="portada">
+{% if origen == 'brochure' %}
+<p class="aviso-brochure">¡Hola! Gracias por leer nuestro brochure. Aquí tienes todo el detalle del servicio.</p>
+{% endif %}
+<section class="portada portada--clara">
   <div class="portada__interior">
     <div class="portada__texto">
       <p class="antetitulo">Plan de saneamiento básico digital · Resolución 2674 de 2013</p>
-      <h1><span class="resalte">Digitaliza</span> tu plan de saneamiento y sus controles</h1>
+      <h1>Tu plan de saneamiento también puede <span class="resalte">transformarse</span></h1>
+      <p class="portada__lema">Digitaliza tu plan de saneamiento y sus controles.</p>
       <p class="portada__entrada">Deja las carpetas y los formatos en papel. Armamos contigo el plan de saneamiento básico que exige la norma a restaurantes, panaderías y gastrobares, y tu equipo registra cada control desde el celular, con PDF listos para la visita sanitaria.</p>
       <p class="portada__zona">Visitas en {{ empresa.zona_detalle }}</p>
       <div class="acciones">
-        <a class="boton" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Agenda una reunión</a>
-        <a class="boton boton--secundario" href="#herramienta">Ver la herramienta</a>
+        <a class="boton" href="{{ empresa.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+        <a class="boton boton--secundario" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Agenda una reunión</a>
       </div>
     </div>
-
-    {# El Monarca (avatar 3D) presentando, dentro de un aro naranja #}
-    <figure class="guia">
-      <p class="guia__burbuja">¡Hola! Somos El Monarca</p>
-      <img class="guia__avatar" src="{{ url_for('static', filename='img/avatar-presenta-300.webp') }}?v={{ v }}"
-           srcset="{{ url_for('static', filename='img/avatar-presenta-300.webp') }}?v={{ v }} 300w, {{ url_for('static', filename='img/avatar-presenta-600.webp') }}?v={{ v }} 600w"
-           sizes="(max-width: 960px) 220px, 270px" width="300" height="618"
-           alt="El Monarca, personaje 3D con bata blanca, presentando" fetchpriority="high">
+    <figure class="portada__imagen">
+      <img src="{{ url_for('static', filename='img/metamorfosis-480.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/metamorfosis-480.webp') }}?v={{ v }} 480w, {{ url_for('static', filename='img/metamorfosis-928.webp') }}?v={{ v }} 928w" sizes="(max-width: 960px) 90vw, 480px" width="928" height="1152" decoding="async" alt="Planillas de papel que salen por una puerta y se transforman en un celular y mariposas monarca" fetchpriority="high">
     </figure>
   </div>
 </section>
 
-<section class="bloque bloque--acta" aria-labelledby="acta-intro">
-  <div class="bloque__interior inspector">
-    <div class="inspector__texto">
-      <h2 id="acta-intro">Lo que revisa el inspector, <span class="resalte">al día</span></h2>
-      <p>La norma pide que cada programa esté escrito, implementado y con registros que prueben que se cumple. Nosotros lo armamos contigo y tu equipo lo lleva en el celular.</p>
-    </div>
-    {# La lista que revisa el inspector, con los chulos que se marcan al cargar #}
-    <aside class="acta" aria-labelledby="acta-titulo">
-      <div class="acta__cabeza">
-        <p id="acta-titulo" class="acta__titulo">Lo que revisa el inspector</p>
-        <p class="acta__norma">Plan de saneamiento básico, Resolución 2674 de 2013</p>
-      </div>
-      <ul class="acta__lista">
-        {% for p in programas %}
-        <li>
-          <svg class="chulo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="1.5" y="1.5" width="21" height="21" rx="3"/>
-            <path d="M6.5 12.5l3.8 3.8 7.2-8.6"/>
-          </svg>
-          <span><strong>{{ p.nombre }}</strong>{{ p.evidencia }}</span>
-        </li>
-        {% endfor %}
+<section class="problema" aria-labelledby="problema-titulo">
+  <div class="problema__interior">
+    <div class="problema__texto">
+      <p class="antetitulo">El problema</p>
+      <h2 id="problema-titulo">¿Sus registros siguen en <span class="resalte">papel</span>?</h2>
+      <p>Se mojan, se pierden y se llenan tarde. El inspector pide el plan y los registros al día.</p>
+      <ul class="problema__fotos">
+          <li><img src="{{ url_for('static', filename='img/bn-limpieza-240.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/bn-limpieza-240.webp') }}?v={{ v }} 240w, {{ url_for('static', filename='img/bn-limpieza-320.webp') }}?v={{ v }} 320w" sizes="(max-width: 600px) 42vw, 150px" width="320" height="320" loading="lazy" decoding="async" alt=""><span>Limpieza y desinfección</span></li>
+          <li><img src="{{ url_for('static', filename='img/bn-plagas-240.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/bn-plagas-240.webp') }}?v={{ v }} 240w, {{ url_for('static', filename='img/bn-plagas-320.webp') }}?v={{ v }} 320w" sizes="(max-width: 600px) 42vw, 150px" width="320" height="320" loading="lazy" decoding="async" alt=""><span>Control de plagas</span></li>
+          <li><img src="{{ url_for('static', filename='img/bn-agua-240.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/bn-agua-240.webp') }}?v={{ v }} 240w, {{ url_for('static', filename='img/bn-agua-320.webp') }}?v={{ v }} 320w" sizes="(max-width: 600px) 42vw, 150px" width="320" height="320" loading="lazy" decoding="async" alt=""><span>Agua potable</span></li>
+          <li><img src="{{ url_for('static', filename='img/bn-residuos-240.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/bn-residuos-240.webp') }}?v={{ v }} 240w, {{ url_for('static', filename='img/bn-residuos-320.webp') }}?v={{ v }} 320w" sizes="(max-width: 600px) 42vw, 150px" width="320" height="320" loading="lazy" decoding="async" alt=""><span>Manejo de residuos</span></li>
       </ul>
-      <p class="acta__pie">Cada programa debe estar escrito, implementado y con registros al día.</p>
-    </aside>
+    </div>
+    <figure class="reel">
+      <video class="reel__video" data-reel muted loop playsinline preload="none" width="540" height="960"
+             poster="{{ url_for('static', filename='img/reel-papel-poster.webp') }}?v={{ v }}"
+             aria-label="Animación: las planillas de papel se transforman en mariposas que vuelan hacia un celular">
+        <source src="{{ url_for('static', filename='video/reel-papel.mp4') }}?v={{ v }}" type="video/mp4">
+      </video>
+    </figure>
   </div>
 </section>
 
-<section class="bloque" aria-labelledby="programas-titulo">
-  <div class="bloque__interior">
-    <h2 id="programas-titulo">Los cuatro programas, <span class="resalte">a la medida</span> de tu cocina</h2>
-    <p class="bloque__entrada">No entregamos plantillas genéricas: cada programa se escribe con las áreas, equipos y rutinas reales de tu establecimiento.</p>
-    <div class="programas">
-      {% for p in programas %}
-      <figure class="programa">
-        <img src="{{ url_for('static', filename='img/' ~ p.imagen ~ '-320.webp') }}"
-             srcset="{{ url_for('static', filename='img/' ~ p.imagen ~ '-320.webp') }} 320w, {{ url_for('static', filename='img/' ~ p.imagen ~ '-640.webp') }} 640w"
-             sizes="(max-width: 600px) 45vw, 260px" width="320" height="320" loading="lazy" decoding="async" alt="">
-        <figcaption><strong>{{ p.nombre }}</strong>{{ p.detalle }}</figcaption>
-      </figure>
-      {% endfor %}
+<section class="celular" aria-labelledby="celular-titulo">
+  <div class="celular__interior">
+    <figure class="reel reel--oscuro">
+      <video class="reel__video" data-reel muted loop playsinline preload="none" width="540" height="960"
+             poster="{{ url_for('static', filename='img/reel-herramienta-poster.webp') }}?v={{ v }}"
+             aria-label="Animación: celular con los módulos del plan de saneamiento flotando a su alrededor">
+        <source src="{{ url_for('static', filename='video/reel-herramienta.mp4') }}?v={{ v }}" type="video/mp4">
+      </video>
+    </figure>
+    <div class="celular__texto">
+      <p class="antetitulo">Todo en un solo lugar</p>
+      <h2 id="celular-titulo">Del papel <span class="resalte">al celular</span></h2>
+      <p>Toca cada control para ver qué registras en la herramienta.</p>
+      {% include "_controles.html" %}
+      <a class="enlace-mas" href="{{ url_for('herramienta') }}">Conoce la herramienta por dentro <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -81,89 +76,34 @@
   </div>
 </section>
 
-<section class="herramienta" id="herramienta" aria-labelledby="herramienta-titulo">
-  <div class="herramienta__interior">
-    <div class="herramienta__video">
-      {% if video_id %}
-      {# Se carga YouTube solo cuando la persona toca reproducir (static/js/video.js). Sin JavaScript, el enlace abre el video en YouTube. #}
-      <a class="video" href="https://www.youtube.com/watch?v={{ video_id }}" data-video="{{ video_id }}" target="_blank" rel="noopener noreferrer"
-         aria-label="Reproducir el video de la herramienta de El Monarca (79 segundos, con voz)">
-        <img src="{{ url_for('static', filename='img/tel-inicio-300.webp') }}?v={{ v }}"
-             srcset="{{ url_for('static', filename='img/tel-inicio-300.webp') }}?v={{ v }} 300w, {{ url_for('static', filename='img/tel-inicio-600.webp') }}?v={{ v }} 600w"
-             sizes="300px" width="300" height="627" loading="lazy" decoding="async" alt="">
-        <span class="video__boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-        <span class="video__duracion">Ver video · 1:19</span>
-      </a>
-      {% else %}
-      <img class="video video--quieto" src="{{ url_for('static', filename='img/tel-inicio-300.webp') }}?v={{ v }}"
-           srcset="{{ url_for('static', filename='img/tel-inicio-300.webp') }}?v={{ v }} 300w, {{ url_for('static', filename='img/tel-inicio-600.webp') }}?v={{ v }} 600w"
-           sizes="300px" width="300" height="627" loading="lazy" decoding="async"
-           alt="Pantalla de inicio de la herramienta de El Monarca en el celular, con los programas del plan de saneamiento">
-      {% endif %}
-    </div>
-    <div class="herramienta__texto">
-      <p class="antetitulo">La herramienta digital</p>
-      <h2 id="herramienta-titulo">La herramienta <span class="resalte">en acción</span></h2>
-      <p class="herramienta__entrada">Durante el contrato, tu equipo lleva todo el plan desde el celular o el computador. Cada registro queda con fecha, hora y responsable, y sale en PDF listo para el inspector.</p>
-      <ul class="funciones">
-        {% for f in funciones %}
-        <li class="funcion">
-          <img src="{{ url_for('static', filename='img/tel-' ~ f.imagen ~ '-300.webp') }}?v={{ v }}" width="300" height="627"
-               loading="lazy" decoding="async" alt="">
-          <span><strong>{{ f.titulo }}</strong>{{ f.texto }}</span>
-        </li>
-        {% endfor %}
-      </ul>
-      <p class="herramienta__nota">Pantallas reales de la herramienta con datos de ejemplo.</p>
+<section class="cocina" aria-labelledby="cocina-titulo">
+  <div class="cocina__interior">
+    <figure class="cocina__imagen">
+      <img src="{{ url_for('static', filename='img/tu-cocina-420.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/tu-cocina-420.webp') }}?v={{ v }} 420w, {{ url_for('static', filename='img/tu-cocina-808.webp') }}?v={{ v }} 808w" sizes="(max-width: 760px) 90vw, 420px" width="808" height="950" loading="lazy" decoding="async" alt="Dueño de un restaurante descansando en un puff naranja mientras revisa el celular">
+    </figure>
+    <div class="cocina__texto">
+      <h2 id="cocina-titulo">Tú te encargas de la cocina.</h2>
+      <p class="cocina__lema">Nosotros te ayudamos a tener tu plan de saneamiento en orden.</p>
+      <a class="boton" href="{{ empresa.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
     </div>
   </div>
 </section>
 
-<section class="bloque bloque--tenue" aria-labelledby="proceso-titulo">
-  <div class="bloque__interior proceso">
-    <h2 id="proceso-titulo">Cómo trabajamos</h2>
-    <ol class="pasos">
-      <li><strong>Tu información</strong>Al firmar, nos cuentas cómo es tu establecimiento y empezamos a armar en la herramienta los programas, procedimientos y formatos.</li>
-      <li><strong>Visita a tu local</strong>Hacemos el diagnóstico con el formato de autoevaluación sanitaria, ajustamos el plan, entregamos la herramienta, capacitamos a tu equipo y dictamos la primera sesión del curso.</li>
-      <li><strong>Registros en el celular</strong>Tu equipo lleva los registros desde el celular y descarga los PDF para la visita sanitaria. Si la herramienta falla, te damos soporte virtual.</li>
-      <li><strong>Capacitación cada mes</strong>Si tomas el curso de manipulación de alimentos, cada mes hay una sesión virtual de una hora con certificado para tu equipo.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="piloto" aria-labelledby="piloto-titulo">
-  <div class="piloto__interior">
-    <img class="piloto__avatar" src="{{ url_for('static', filename='img/avatar-tablet-220.webp') }}?v={{ v }}"
-         srcset="{{ url_for('static', filename='img/avatar-tablet-220.webp') }}?v={{ v }} 220w, {{ url_for('static', filename='img/avatar-tablet-440.webp') }}?v={{ v }} 440w"
-         sizes="200px" width="220" height="328" loading="lazy" decoding="async" alt="El Monarca, personaje 3D, usando la herramienta en una tableta">
-    <div class="piloto__texto">
-      <p class="antetitulo">Para tu equipo</p>
-      <h2 id="piloto-titulo">Capacitación en manipulación, <span class="resalte">cada mes</span></h2>
-      <p>Con el curso de manipulación de alimentos tu equipo tiene una sesión virtual de una hora al mes, con evaluación y certificado con las horas de cada persona. Lo tomas si lo necesitas, mes a mes.</p>
-    </div>
-    <a class="boton" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Agenda una reunión</a>
-  </div>
-</section>
-
-<section class="bloque" aria-labelledby="preguntas-titulo">
-  <div class="bloque__interior preguntas">
-    <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-    {% for q in preguntas %}
-    <details class="pregunta">
-      <summary>{{ q.pregunta }}</summary>
-      <p>{{ q.respuesta }}</p>
-    </details>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="cierre">
+<section class="cierre cierre--guia">
   <div class="cierre__interior">
-    <h2>Cuéntanos de tu establecimiento</h2>
-    <p>Responde el formulario y te contactamos para agendar una reunión: te presentamos el plan, el valor y las condiciones.</p>
+    <figure class="cierre__guia">
+      <p class="cierre__burbuja">¡Hablemos!</p>
+      <img src="{{ url_for('static', filename='img/avatar-presenta-300.webp') }}?v={{ v }}"
+           srcset="{{ url_for('static', filename='img/avatar-presenta-300.webp') }}?v={{ v }} 300w, {{ url_for('static', filename='img/avatar-presenta-600.webp') }}?v={{ v }} 600w"
+           sizes="150px" width="300" height="618" loading="lazy" decoding="async" alt="El Monarca, personaje 3D con bata blanca, presentando">
+    </figure>
+    <div class="cierre__texto">
+      <h2>Cuéntanos de tu establecimiento</h2>
+      <p>Responde el formulario y te contactamos para agendar una reunión: te presentamos el plan, el valor y las condiciones.</p>
+    </div>
     <a class="boton" href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Agenda una reunión</a>
   </div>
 </section>
 {% endblock %}
 
-{% block scripts %}{% if video_id %}<script src="{{ url_for('static', filename='js/video.js') }}?v={{ v }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reels.js') }}?v={{ v }}" defer></script>{% endblock %}

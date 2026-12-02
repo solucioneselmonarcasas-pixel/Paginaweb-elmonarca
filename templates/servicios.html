@@ -29,6 +29,23 @@
   </div>
 </section>
 
+<section class="bloque bloque--tenue" aria-labelledby="proceso-titulo">
+  <div class="bloque__interior proceso">
+    <div class="proceso__cabeza">
+      <h2 id="proceso-titulo">Cómo trabajamos</h2>
+      <img class="proceso__avatar" src="{{ url_for('static', filename='img/avatar-pulgar-200.webp') }}?v={{ v }}"
+           srcset="{{ url_for('static', filename='img/avatar-pulgar-200.webp') }}?v={{ v }} 200w, {{ url_for('static', filename='img/avatar-pulgar-400.webp') }}?v={{ v }} 400w"
+           sizes="110px" width="200" height="539" loading="lazy" decoding="async" alt="El Monarca, personaje 3D con gorro, tapabocas y guantes, con el pulgar arriba">
+    </div>
+    <ol class="pasos">
+      <li><strong>Tu información</strong>Al firmar, nos cuentas cómo es tu establecimiento y empezamos a armar en la herramienta los programas, procedimientos y formatos.</li>
+      <li><strong>Visita a tu local</strong>Hacemos el diagnóstico con el formato de autoevaluación sanitaria, ajustamos el plan, entregamos la herramienta, capacitamos a tu equipo y dictamos la primera sesión del curso.</li>
+      <li><strong>Registros en el celular</strong>Tu equipo lleva los registros desde el celular y descarga los PDF para la visita sanitaria. Si la herramienta falla, te damos soporte virtual.</li>
+      <li><strong>Capacitación cada mes</strong>Si tomas el curso de manipulación de alimentos, cada mes hay una sesión virtual de una hora con certificado para tu equipo.</li>
+    </ol>
+  </div>
+</section>
+
 <section class="bloque" aria-labelledby="extras-titulo">
   <div class="bloque__interior">
     <h2 id="extras-titulo">Mes a mes, <span class="resalte">sin permanencia</span></h2>
@@ -92,6 +109,18 @@
         </tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="preguntas-titulo">
+  <div class="bloque__interior preguntas">
+    <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+    {% for q in preguntas %}
+    <details class="pregunta">
+      <summary>{{ q.pregunta }}</summary>
+      <p>{{ q.respuesta }}</p>
+    </details>
+    {% endfor %}
   </div>
 </section>
 

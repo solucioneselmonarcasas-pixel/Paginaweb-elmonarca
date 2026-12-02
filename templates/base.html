@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}{{ empresa.nombre }}{% endblock %}</title>
   <meta name="description" content="{% block descripcion %}Plan de saneamiento básico digital para restaurantes, panaderías y gastrobares en {{ empresa.zona_detalle }}: una visita en tu local, herramienta digital mes a mes y curso de manipulación de alimentos con certificado.{% endblock %}">
-  <meta property="og:title" content="{{ empresa.nombre }}">
+  <meta property="og:title" content="{{ empresa.nombre }} · Tu plan de saneamiento también puede transformarse">
   <meta property="og:description" content="Digitaliza tu plan de saneamiento básico y sus controles: registros desde el celular y PDF listos para la visita sanitaria (Resolución 2674 de 2013).">
-  <meta property="og:image" content="{{ url_for('static', filename='img/compartir-3d.jpg', _external=True) }}">
+  <meta property="og:image" content="{{ url_for('static', filename='img/compartir-metamorfosis.jpg', _external=True) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="El Monarca, personaje 3D, junto al mensaje «Listo para la visita sanitaria»">
+  <meta property="og:image:alt" content="Planillas de papel que salen por una puerta y se transforman en un celular y mariposas monarca, junto al mensaje «Tu plan de saneamiento también puede transformarse»">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0F4C5C">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/isotipo.svg') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}?v={{ v }}">
 </head>
 <body>
@@ -32,6 +32,8 @@
       <nav class="menu" aria-label="Principal">
         <a href="{{ url_for('inicio') }}" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>Inicio</a>
         <a href="{{ url_for('servicios') }}" {% if pagina == 'servicios' %}aria-current="page"{% endif %}>Servicios</a>
+        <a href="{{ url_for('herramienta') }}" {% if pagina == 'herramienta' %}aria-current="page"{% endif %}>La herramienta</a>
+        <a href="{{ url_for('novedades') }}" {% if pagina == 'novedades' %}aria-current="page"{% endif %}>Novedades</a>
         <a href="{{ url_for('conocenos') }}" {% if pagina == 'conocenos' %}aria-current="page"{% endif %}>Conócenos</a>
         {% if empresa.herramienta_url %}<a href="{{ empresa.herramienta_url }}">Ingresar a la herramienta</a>{% endif %}
       </nav>
@@ -51,6 +53,8 @@
       <nav aria-label="Pie de página" class="pie__enlaces">
         <a href="{{ url_for('inicio') }}">Inicio</a>
         <a href="{{ url_for('servicios') }}">Servicios</a>
+        <a href="{{ url_for('herramienta') }}">La herramienta</a>
+        <a href="{{ url_for('novedades') }}">Novedades</a>
         <a href="{{ url_for('conocenos') }}">Conócenos</a>
         <a href="{{ empresa.formulario }}" target="_blank" rel="noopener noreferrer">Agenda una reunión</a>
         <a href="{{ empresa.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ empresa.whatsapp_visible }}</a>

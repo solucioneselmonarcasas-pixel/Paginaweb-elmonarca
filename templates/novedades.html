@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Novedades · {{ empresa.nombre }}{% endblock %}
+{% block descripcion %}El Monarca Times: novedades del servicio de plan de saneamiento básico digital, el curso de manipulación de alimentos y la herramienta.{% endblock %}
+{% block content %}
+<section class="times times--pagina" aria-labelledby="times-titulo">
+  <div class="times__interior">
+    <div class="times__cabecera">
+      <span>Novedades</span><span>{{ times_edicion }}</span><span>Sección cocinas</span>
+    </div>
+    <h2 id="times-titulo" class="times__nombre">El Monarca Times</h2>
+    <div class="times__cuerpo">
+      <article class="times__principal">
+        <img src="{{ url_for('static', filename='img/times-420.webp') }}?v={{ v }}" srcset="{{ url_for('static', filename='img/times-420.webp') }}?v={{ v }} 420w, {{ url_for('static', filename='img/times-840.webp') }}?v={{ v }} 840w" sizes="(max-width: 760px) 90vw, 380px" width="840" height="1043" loading="lazy" decoding="async" alt="Chef leyendo un periódico mientras otras manos le acercan un termómetro, un atomizador, un celular y una planilla">
+        <div>
+          <h3>{{ noticias[0].titulo }}</h3>
+          <p>{{ noticias[0].texto }}</p>
+        </div>
+      </article>
+      <div class="times__breves">
+        {% for n in noticias[1:] %}
+        <article><h3>{{ n.titulo }}</h3><p>{{ n.texto }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="cierre__interior">
+    <h2>¿Tienes una pregunta sobre tu plan?</h2>
+    <p>Escríbenos y te respondemos en el horario de atención, de 9 a. m. a 6 p. m.</p>
+    <a class="boton" href="{{ empresa.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+{% endblock %}
