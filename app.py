@@ -21,7 +21,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 # Los archivos estáticos (CSS, imágenes) se guardan en caché del navegador 7 días.
 # Si cambias una imagen o el CSS, sube el número de VERSION_ESTATICOS para forzar la recarga.
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
-VERSION_ESTATICOS = "15"
+VERSION_ESTATICOS = "16"
 
 # ==========================================
 # DATOS DE LA EMPRESA (se repiten en toda la web)
@@ -47,6 +47,8 @@ EMPRESA_INFO = {
 # Pega aquí el enlace del video tal como lo copias de YouTube (https://youtu.be/… o https://www.youtube.com/watch?v=… o /shorts/…).
 # Vacío = la sección muestra la pantalla de la herramienta sin el botón de reproducir.
 VIDEO_HERRAMIENTA_YOUTUBE = "https://www.youtube.com/shorts/ja2Pq9I4wXU"
+# Video de los controles nuevos (temperaturas, BPM y auditoría interna), sección «Lo que tu equipo registra» de La herramienta (9 dic 2026).
+VIDEO_CONTROLES_YOUTUBE = "https://www.youtube.com/shorts/4DxYu3kpW-Y"
 
 
 def id_youtube(enlace: str) -> str:
@@ -288,7 +290,8 @@ def servicios():
 def herramienta():
     """La herramienta digital (1 dic 2026: pestaña nueva para que el Inicio sea corto)."""
     return render_template("herramienta.html", programas=PROGRAMAS, funciones=FUNCIONES, controles=CONTROLES,
-                           video_id=id_youtube(VIDEO_HERRAMIENTA_YOUTUBE), pagina="herramienta")
+                           video_id=id_youtube(VIDEO_HERRAMIENTA_YOUTUBE),
+                           video_controles_id=id_youtube(VIDEO_CONTROLES_YOUTUBE), pagina="herramienta")
 
 
 @app.route("/novedades")

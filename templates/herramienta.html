@@ -38,7 +38,20 @@
 </section>
 
 <section class="celular" aria-labelledby="controles-titulo">
-  <div class="celular__interior celular__interior--solo">
+  <div class="celular__interior{% if not video_controles_id %} celular__interior--solo{% endif %}">
+    {% if video_controles_id %}
+    <div class="herramienta__video">
+      {# Video de los controles nuevos: se carga desde YouTube solo al tocar reproducir (static/js/video.js); el servidor solo entrega la imagen de portada. #}
+      <a class="video video--vertical" href="https://www.youtube.com/watch?v={{ video_controles_id }}" data-video="{{ video_controles_id }}" target="_blank" rel="noopener noreferrer"
+         aria-label="Reproducir el video de los controles de temperaturas, BPM y auditoría interna (48 segundos, con voz)">
+        <img src="{{ url_for('static', filename='img/reel-controles-poster-300.webp') }}?v={{ v }}"
+             srcset="{{ url_for('static', filename='img/reel-controles-poster-300.webp') }}?v={{ v }} 300w, {{ url_for('static', filename='img/reel-controles-poster-600.webp') }}?v={{ v }} 600w"
+             sizes="300px" width="300" height="533" loading="lazy" decoding="async" alt="">
+        <span class="video__boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span class="video__duracion">Ver video · 0:48</span>
+      </a>
+    </div>
+    {% endif %}
     <div class="celular__texto">
       <p class="antetitulo">En la herramienta</p>
       <h2 id="controles-titulo">Lo que tu equipo registra <span class="resalte">desde el celular</span></h2>
@@ -112,4 +125,4 @@
 </section>
 {% endblock %}
 
-{% block scripts %}{% if video_id %}<script src="{{ url_for('static', filename='js/video.js') }}?v={{ v }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if video_id or video_controles_id %}<script src="{{ url_for('static', filename='js/video.js') }}?v={{ v }}" defer></script>{% endif %}{% endblock %}

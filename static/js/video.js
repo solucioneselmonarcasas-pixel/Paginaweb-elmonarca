@@ -10,7 +10,7 @@ document.querySelectorAll("a.video[data-video]").forEach(function (enlace) {
     marco.title = "Video de la herramienta de El Monarca";
     marco.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     marco.allowFullscreen = true;
-    marco.className = "video video--reproduciendo";
+    marco.className = enlace.className + " video--reproduciendo";
     enlace.replaceWith(marco);
     marco.focus();
   });

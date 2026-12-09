@@ -203,6 +203,9 @@ p { margin: 0 0 1em; max-width: 64ch; }
   background: rgba(10, 54, 66, .92); color: var(--blanco); font-weight: 600; font-size: .88rem; padding: .45rem .95rem; border-radius: 999px; }
 .video--quieto { filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .45)); height: auto; }
 .video--reproduciendo { background: #000; border-radius: 22px; height: auto; }
+/* Video vertical 9:16 (controles nuevos, 9 dic 2026) */
+.video--vertical { aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 40px rgba(0, 0, 0, .4); }
+.video--vertical img { object-fit: cover; filter: none; }
 .funciones { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .funcion { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: center; padding: .9rem 1rem;
   background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; }
