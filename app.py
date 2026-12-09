@@ -21,7 +21,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 # Los archivos estáticos (CSS, imágenes) se guardan en caché del navegador 7 días.
 # Si cambias una imagen o el CSS, sube el número de VERSION_ESTATICOS para forzar la recarga.
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7
-VERSION_ESTATICOS = "16"
+VERSION_ESTATICOS = "17"
 
 # ==========================================
 # DATOS DE LA EMPRESA (se repiten en toda la web)
@@ -48,7 +48,7 @@ EMPRESA_INFO = {
 # Vacío = la sección muestra la pantalla de la herramienta sin el botón de reproducir.
 VIDEO_HERRAMIENTA_YOUTUBE = "https://www.youtube.com/shorts/ja2Pq9I4wXU"
 # Video de los controles nuevos (temperaturas, BPM y auditoría interna), sección «Lo que tu equipo registra» de La herramienta (9 dic 2026).
-VIDEO_CONTROLES_YOUTUBE = "https://www.youtube.com/shorts/4DxYu3kpW-Y"
+VIDEO_CONTROLES_YOUTUBE = "https://www.youtube.com/shorts/Rnn2TAKRZUk"
 
 
 def id_youtube(enlace: str) -> str:
